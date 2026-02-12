@@ -2,82 +2,56 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Happy Valentine's Day ❤️</title>
+<title>Happy Valentine’s Day ❤️</title>
 
 <style>
 body{
     margin:0;
-    overflow:hidden;
     font-family:'Segoe UI',sans-serif;
     background:linear-gradient(to top,#ffe6f2,#fff5f9);
-    text-align:center;
+    overflow:hidden;
 }
 
-/* INTRO */
-.intro{
-    padding-top:80px;
+/* MAIN LAYOUT */
+.container{
+    display:flex;
+    height:100vh;
+    padding:60px;
+    box-sizing:border-box;
 }
 
-h1{
+/* LEFT SIDE MESSAGE */
+.message-section{
+    width:50%;
+    overflow-y:auto;
+    padding-right:40px;
+}
+
+.message-section h1{
     color:#d63384;
     font-weight:300;
-    font-size:42px;
+    font-size:38px;
 }
 
-.photo{
-    width:230px;
-    border-radius:20px;
-    box-shadow:0 15px 40px rgba(255,105,180,0.3);
-    margin:20px;
-}
-
-button{
-    padding:14px 35px;
-    border:none;
-    border-radius:30px;
-    background:#ff4da6;
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-    transition:0.3s;
-}
-button:hover{
-    background:#e60073;
-}
-
-/* TREE SECTION */
-.tree-section{
-    display:none;
-    position:relative;
-    height:100vh;
-}
-
-/* MESSAGE */
-.love-message{
-    position:absolute;
-    top:30px;
-    width:80%;
-    left:10%;
-    font-size:18px;
+.message-section p{
     color:#c2185b;
-    opacity:0;
-    transition:opacity 4s ease;
-    line-height:1.6;
+    line-height:1.8;
+    font-size:17px;
+}
+
+/* RIGHT SIDE TREE */
+.tree-section{
+    width:50%;
+    position:relative;
 }
 
 /* SVG TREE */
-.tree-container{
-    position:absolute;
-    bottom:0;
-    width:100%;
-}
-
 svg{
     width:100%;
-    height:80vh;
+    height:100%;
 }
 
-/* Growing trunk */
+/* Growing trunk animation */
 #trunk{
     stroke-dasharray:1000;
     stroke-dashoffset:1000;
@@ -102,7 +76,7 @@ svg{
     }
 }
 
-/* Floating falling hearts */
+/* Floating hearts */
 .falling-heart{
     position:absolute;
     color:#ff4d88;
@@ -119,32 +93,41 @@ svg{
 
 <body>
 
-<div class="intro" id="intro">
-    <h1>Happy Valentine’s Day, Langga ❤️</h1>
-    <img src="us.jpg" class="photo">
-    <br>
-    <button onclick="startLove()">Grow Our Love 🌱</button>
-</div>
+<div class="container">
 
-<div class="tree-section" id="treeSection">
+<!-- LEFT SIDE -->
+<div class="message-section">
+<h1>Happy Valentine’s Day, Langga ❤️</h1>
 
-<div class="love-message" id="loveMessage">
-Happy Valentine’s Day, Langga. ❤️<br><br>
+<p>
+I just want to take this moment to remind you how deeply I appreciate and love you...
+</p>
 
-I just want to take this moment to remind you how deeply I appreciate and love you. Thank you for being patient with my attitude, for understanding my moods, and for making my college life brighter and more meaningful. With you, everything feels lighter, happier, and less heavy.<br><br>
+<p>
+I love your smile. I love the way you carry yourself so confidently...
+</p>
 
-I love your smile. I love the way you carry yourself so confidently. I love the way you hug me—like it’s the safest place in the world. I love how sometimes I just want a simple kiss, but you always find a way to do that (😜). I love how focused and driven you are — the way you focus on your work makes you look so pogiiiii.<br><br>
+<p>
+I love how you hold my hand when we walk and protect me...
+</p>
 
-I love how you hold my hand when we walk, and how you always place yourself on the outer side of the sidewalk to protect me. It may seem like a small thing, but to me, it means so much. I even love how you laugh at my jokes—even the corny ones (napaka fake). And yes, even the way you think deeply about things (though sometimes I tease you when you get a little too judgmental).<br><br>
+<p>
+I love how you let me be sweet and a little OA when it comes to you...
+</p>
 
-I love how you let me be sweet and a little OA when it comes to you. I love you exactly as you are—no changes, no conditions.<br><br>
+<p>
+Thank you for loving me the way you do...
+</p>
 
-Thank you for loving me the way you do. I will always be grateful that I get to experience this kind of love with you.<br><br>
-
+<p>
 I love you so much, Langga. Mwaaaaa! 💋
+</p>
+
 </div>
 
-<div class="tree-container">
+<!-- RIGHT SIDE -->
+<div class="tree-section">
+
 <svg viewBox="0 0 500 600">
 
 <!-- Trunk -->
@@ -152,8 +135,10 @@ I love you so much, Langga. Mwaaaaa! 💋
 stroke="#8b5a2b" stroke-width="8" fill="none"/>
 
 <!-- Branches -->
-<path d="M250 300 Q180 250 150 200" stroke="#8b5a2b" stroke-width="5" fill="none"/>
-<path d="M250 300 Q320 250 350 200" stroke="#8b5a2b" stroke-width="5" fill="none"/>
+<path d="M250 300 Q180 250 150 200"
+stroke="#8b5a2b" stroke-width="5" fill="none"/>
+<path d="M250 300 Q320 250 350 200"
+stroke="#8b5a2b" stroke-width="5" fill="none"/>
 
 <!-- Heart Leaves -->
 <text x="140" y="190" class="leaf" style="animation-delay:3s;">❤️</text>
@@ -164,22 +149,12 @@ stroke="#8b5a2b" stroke-width="8" fill="none"/>
 <text x="230" y="150" class="leaf" style="animation-delay:5.5s;">❤️</text>
 
 </svg>
+
 </div>
 
 </div>
 
 <script>
-function startLove(){
-    document.getElementById("intro").style.display="none";
-    document.getElementById("treeSection").style.display="block";
-
-    setTimeout(()=>{
-        document.getElementById("loveMessage").style.opacity="1";
-    },6000);
-
-    createFallingHearts();
-}
-
 function createFallingHearts(){
     setInterval(()=>{
         let heart=document.createElement("div");
@@ -190,8 +165,9 @@ function createFallingHearts(){
         document.body.appendChild(heart);
 
         setTimeout(()=>heart.remove(),6000);
-    },500);
+    },600);
 }
+createFallingHearts();
 </script>
 
 </body>
