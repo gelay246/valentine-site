@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's Day ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(to top,#ffe6f2,#fff5f9);
+    text-align:center;
+}
+
+/* INTRO */
+.intro{
+    padding-top:80px;
+}
+
+h1{
+    color:#d63384;
+    font-weight:300;
+    font-size:42px;
+}
+
+.photo{
+    width:230px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(255,105,180,0.3);
+    margin:20px;
+}
+
+button{
+    padding:14px 35px;
+    border:none;
+    border-radius:30px;
+    background:#ff4da6;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    background:#e60073;
+}
+
+/* TREE SECTION */
+.tree-section{
+    display:none;
+    position:relative;
+    height:100vh;
+}
+
+/* MESSAGE */
+.love-message{
+    position:absolute;
+    top:30px;
+    width:80%;
+    left:10%;
+    font-size:18px;
+    color:#c2185b;
+    opacity:0;
+    transition:opacity 4s ease;
+    line-height:1.6;
+}
+
+/* SVG TREE */
+.tree-container{
+    position:absolute;
+    bottom:0;
+    width:100%;
+}
+
+svg{
+    width:100%;
+    height:80vh;
+}
+
+/* Growing trunk */
+#trunk{
+    stroke-dasharray:1000;
+    stroke-dashoffset:1000;
+    animation:grow 4s forwards ease-in-out;
+}
+
+@keyframes grow{
+    to{ stroke-dashoffset:0; }
+}
+
+/* Bloom hearts */
+.leaf{
+    opacity:0;
+    transform:scale(0);
+    animation:bloom 3s forwards ease-in-out;
+}
+
+@keyframes bloom{
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* Floating falling hearts */
+.falling-heart{
+    position:absolute;
+    color:#ff4d88;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{ transform:translateY(-10vh); opacity:1; }
+    100%{ transform:translateY(100vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro">
+    <h1>Happy Valentine’s Day, Langga ❤️</h1>
+    <img src="us.jpg" class="photo">
+    <br>
+    <button onclick="startLove()">Grow Our Love 🌱</button>
+</div>
+
+<div class="tree-section" id="treeSection">
+
+<div class="love-message" id="loveMessage">
+Happy Valentine’s Day, Langga. ❤️<br><br>
+
+I just want to take this moment to remind you how deeply I appreciate and love you. Thank you for being patient with my attitude, for understanding my moods, and for making my college life brighter and more meaningful. With you, everything feels lighter, happier, and less heavy.<br><br>
+
+I love your smile. I love the way you carry yourself so confidently. I love the way you hug me—like it’s the safest place in the world. I love how sometimes I just want a simple kiss, but you always find a way to do that (😜). I love how focused and driven you are — the way you focus on your work makes you look so pogiiiii.<br><br>
+
+I love how you hold my hand when we walk, and how you always place yourself on the outer side of the sidewalk to protect me. It may seem like a small thing, but to me, it means so much. I even love how you laugh at my jokes—even the corny ones (napaka fake). And yes, even the way you think deeply about things (though sometimes I tease you when you get a little too judgmental).<br><br>
+
+I love how you let me be sweet and a little OA when it comes to you. I love you exactly as you are—no changes, no conditions.<br><br>
+
+Thank you for loving me the way you do. I will always be grateful that I get to experience this kind of love with you.<br><br>
+
+I love you so much, Langga. Mwaaaaa! 💋
+</div>
+
+<div class="tree-container">
+<svg viewBox="0 0 500 600">
+
+<!-- Trunk -->
+<path id="trunk" d="M250 600 Q240 400 250 300 Q260 200 250 100"
+stroke="#8b5a2b" stroke-width="8" fill="none"/>
+
+<!-- Branches -->
+<path d="M250 300 Q180 250 150 200" stroke="#8b5a2b" stroke-width="5" fill="none"/>
+<path d="M250 300 Q320 250 350 200" stroke="#8b5a2b" stroke-width="5" fill="none"/>
+
+<!-- Heart Leaves -->
+<text x="140" y="190" class="leaf" style="animation-delay:3s;">❤️</text>
+<text x="170" y="210" class="leaf" style="animation-delay:3.5s;">❤️</text>
+<text x="330" y="190" class="leaf" style="animation-delay:4s;">❤️</text>
+<text x="300" y="210" class="leaf" style="animation-delay:4.5s;">❤️</text>
+<text x="250" y="130" class="leaf" style="animation-delay:5s;">❤️</text>
+<text x="230" y="150" class="leaf" style="animation-delay:5.5s;">❤️</text>
+
+</svg>
+</div>
+
+</div>
+
+<script>
+function startLove(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("treeSection").style.display="block";
+
+    setTimeout(()=>{
+        document.getElementById("loveMessage").style.opacity="1";
+    },6000);
+
+    createFallingHearts();
+}
+
+function createFallingHearts(){
+    setInterval(()=>{
+        let heart=document.createElement("div");
+        heart.innerHTML="❤️";
+        heart.classList.add("falling-heart");
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(3+Math.random()*3)+"s";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),6000);
+    },500);
+}
+</script>
+
+</body>
+</html>
